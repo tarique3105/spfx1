@@ -1,0 +1,40 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/spfx-build/package-solution.schema.json",
+  "solution": {
+    "name": "myfirstspfxsolution-client-side-solution",
+    "id": "1664fc90-1d76-4236-802f-1e59b7591568",
+    "version": "1.0.0.0",
+    "includeClientSideAssets": true,
+    "skipFeatureDeployment": true,
+    "isDomainIsolated": false,
+    "developer": {
+      "name": "",
+      "websiteUrl": "",
+      "privacyUrl": "",
+      "termsOfUseUrl": "",
+      "mpnId": "Undefined-1.21.1"
+    },
+    "metadata": {
+      "shortDescription": {
+        "default": "Myfirstspfxsolution description"
+      },
+      "longDescription": {
+        "default": "Myfirstspfxsolution description"
+      },
+      "screenshotPaths": [],
+      "videoUrl": "",
+      "categories": []
+    },
+    "features": [
+      {
+        "title": "myfirstspfxsolution Feature",
+        "description": "The feature that activates elements of the myfirstspfxsolution solution.",
+        "id": "1d41fa40-d2e1-4ac1-9ddd-7b4acf86a421",
+        "version": "1.0.0.0"
+      }
+    ]
+  },
+  "paths": {
+    "zippedPackage": "solution/myfirstspfxsolution.sppkg"
+  }
+}
