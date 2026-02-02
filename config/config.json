@@ -17,12 +17,21 @@
           "manifest": "./src/webparts/sharepointForm/SharepointFormWebPart.manifest.json"
         }
       ]
+    },
+    "formik-validation-web-part": {
+      "components": [
+        {
+          "entrypoint": "./lib/webparts/formikValidation/FormikValidationWebPart.js",
+          "manifest": "./src/webparts/formikValidation/FormikValidationWebPart.manifest.json"
+        }
+      ]
     }
   },
   "externals": {},
   "localizedResources": {
     "MyfirstwebpartWebPartStrings": "lib/webparts/myfirstwebpart/loc/{locale}.js",
     "SharepointFormWebPartStrings": "lib/webparts/sharepointForm/loc/{locale}.js",
-    "ControlStrings": "node_modules/@pnp/spfx-controls-react/lib/loc/{locale}.js"
+    "ControlStrings": "node_modules/@pnp/spfx-controls-react/lib/loc/{locale}.js",
+    "FormikValidationWebPartStrings": "lib/webparts/formikValidation/loc/{locale}.js"
   }
 }
