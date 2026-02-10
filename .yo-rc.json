@@ -1,0 +1,19 @@
+{
+  "@microsoft/generator-sharepoint": {
+    "useGulp": false,
+    "plusBeta": false,
+    "isCreatingSolution": true,
+    "nodeVersion": "22.20.0",
+    "sdksVersions": {},
+    "version": "1.22.2",
+    "libraryName": "react-routes",
+    "libraryId": "f21aa018-02ca-45d1-8d39-1768eca8ca8c",
+    "environment": "spo",
+    "packageManager": "npm",
+    "solutionName": "ReactRoutes",
+    "solutionShortDescription": "ReactRoutes description",
+    "skipFeatureDeployment": true,
+    "isDomainIsolated": false,
+    "componentType": "webpart"
+  }
+}
