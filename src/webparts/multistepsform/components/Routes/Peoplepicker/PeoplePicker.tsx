@@ -47,7 +47,13 @@ const Step2_PeoplePicker:React.FC<IStep2Props>=({context,formdata,setFormdata})=
     text='Back'
     iconProps={{iconName:'back'}}
     onClick={()=>history.push("/step1")}
-    />
+    /> &nbsp;&nbsp;&nbsp; 
+     <PrimaryButton
+    text='Next'
+    iconProps={{iconName:'Next'}}
+    onClick={()=>history.push("/step3")}
+    style={{marginLeft:10}}
+    /> 
         </>
     )
 }

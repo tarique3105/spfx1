@@ -12,76 +12,83 @@ const Multistepsform:React.FC<IMultistepsformProps>=(props)=>{
   // /Initial State
   // ---------------------\
 
-  const {
+const {
     formdata,
     setFormData,
     handleSubmit
-  }=useFormHandler({
-    Name:"",
-    Age:"",
-    Email:"",
-    FullAddress:"",
-    Salary:"",
-    Score:1,
-    Permission:false,
-    Admin:"",
-    AdminId:0,
-    Manager:[],
-    ManagerId:[],
-    Skills:[],
-    Department:"",
-    Gender:"",
-    City:"",
-    DOB:""
+  } = useFormHandler({
+    Name: "",
+    Email: "",
+    Age: "",
+    Salary: "",
+    Permission: false,
+    FullAddress: "",
+    Score: 1,
+    Admin: "",
+    AdminId: 0,
+    Manager: [],
+    ManagerId: [],
+    Department: "",
+    Gender: "",
+    City: "",
+    Skills: [],
+    DOB: ""
+  });
 
-  })
-  const [attachments,setAttachments]=React.useState<File[]>([]);
-  // Create function
-const createFormData=async()=>{
-  try{
-const _service =new CommonServiceApiClass(props.siteurl);
-const result=await _service.addItems(formdata)
-const itemId=result.data.Id;
-await _service.uploadAttachments(itemId,attachments)
+  const [attachments, setAttachments] = React.useState<File[]>([]);
 
-Dialog.alert(`Item created with id :${result.data.Id}`);
-console.log(result);
-setFormData({
-  Name:"",
-    Age:"",
-    Email:"",
-    FullAddress:"",
-    Salary:"",
-    Score:1,
-    Permission:false,
-     Admin:"",
-    AdminId:0,
-    Manager:[],
-    ManagerId:[],
-    Skills:[],
-    Department:"",
-    Gender:"",
-    City:"",
-    DOB:""
-});
-setAttachments([]);
+  // -------------------------
+  // CREATE ITEM (Submit)
+  // -------------------------
+  const createFormData = async () => {
+  try {
+    const service = new CommonServiceApiClass(props.siteurl);
+    const result = await service.addItems(formdata);
+    const itemId = result.data.Id;
+
+    await service.uploadAttachments(itemId, attachments);
+
+    void Dialog.alert(`Item created successfully. ID: ${itemId}`);
+
+    setFormData({
+      Name: "",
+      Email: "",
+      Age: "",
+      Salary: "",
+      Permission: false,
+      FullAddress: "",
+      Score: 1,
+      Admin: "",
+      AdminId: 0,
+      Manager: [],
+      ManagerId: [],
+      Department: "",
+      Gender: "",
+      City: "",
+      Skills: [],
+      DOB: ""
+    });
+
+    setAttachments([]);
+
+  } catch (err) {
+    console.log("Error creating item", err);
+    void Dialog.alert("Error occurred while saving form");
   }
-  catch(err){
-console.log("Error while creating item",err);
- Dialog.alert("Error while creating item");
-  }
-}
+};
+
+
 return(
   <>
   
   <FormRouter
-  {...props}
-  formdata={formdata}
-  setFormdata={setFormData}
-  handleSubmit={handleSubmit}
-  attachments={attachments}
-  setAttachments={setAttachments}
-  createFormData={createFormData}
+   {...props}                // SPFx props
+        formdata={formdata}
+        setFormData={setFormData}
+        handleSubmit={handleSubmit}
+        attachments={attachments}
+        setAttachments={setAttachments}
+        createFormData={createFormData}
   /></>
 )
 }

@@ -21,11 +21,11 @@ const response=await fetch(`${siteurl}/_api/web/lists/getbytitle('${ListNames.Fi
     }
 }
 
-) ;
+) 
 
 if(!response.ok){
     throw new Error(`Error found while fetching choice value ${response.text}-${response.statusText}`);
-};
+}
 const data=await response.json();
 const choices=data.value[0].Choices;
 return choices.map((items:any)=>({
@@ -54,12 +54,12 @@ const response=await fetch(`${this.context.pageContext.web.absoluteUrl}/_api/web
 );
 if(!response.ok){
     throw new Error(`Error found while fetching lookup value ${response.text}-${response.statusText}`);
-};
+}
 const data=await response.json();
 return data.value.map((city:{Title:string,ID:string})=>({
     key:city.ID,
     text:city.Title
-}));
+}))
     }
     catch(err){
 console.error(err);

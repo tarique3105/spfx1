@@ -18,7 +18,8 @@ return(
     label="DOB"
     formatDate={DateFormate}
     strings={DatePickerStrings}
-    onSelectDate={(date)=>setFormdata(prev=>({...prev,DOB:date}))}
+   
+    onSelectDate={(date)=>setFormdata(prev=>({...prev,DOB:date||null}))}
     />
     <br/>
       <PrimaryButton
@@ -26,6 +27,13 @@ return(
         iconProps={{iconName:'back'}}
         onClick={()=>history.push("/step2")}
         />
+         &nbsp;&nbsp;&nbsp; 
+             <PrimaryButton
+            text='Next'
+            iconProps={{iconName:'Next'}}
+            onClick={()=>history.push("/step4")}
+            style={{marginLeft:10}}
+            /> 
     </>
 )
 }
