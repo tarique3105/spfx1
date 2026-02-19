@@ -7,10 +7,10 @@ import { DateFormate, DatePickerStrings } from '../../../../../Commonmethods/Dat
 
 interface IStep3Props extends IMultistepsformProps{
     formdata:IFormState;
-    setFormdata:React.Dispatch<React.SetStateAction<IFormState>>
+    setFormData:React.Dispatch<React.SetStateAction<IFormState>>
 }
 
-const Step3_Date:React.FC<IStep3Props>=({setFormdata})=>{
+const Step3_Date:React.FC<IStep3Props>=({formdata,setFormData})=>{
     const history=useHistory();
 return(
     <>
@@ -18,8 +18,8 @@ return(
     label="DOB"
     formatDate={DateFormate}
     strings={DatePickerStrings}
-   
-    onSelectDate={(date)=>setFormdata(prev=>({...prev,DOB:date||null}))}
+    value={formdata.DOB ?? undefined}   // ✅ ADD THIS LINE (binding)
+    onSelectDate={(date)=>setFormData(prev=>({...prev,DOB:date ?? null}))}
     />
     <br/>
       <PrimaryButton

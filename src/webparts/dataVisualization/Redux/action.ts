@@ -1,5 +1,5 @@
 import {Web} from "@pnp/sp/presets/all";
-import { SET_BAR,SET_BUBLLE,SET_DOUGHNUT,SET_LINE,SET_PIE,SET_LOADING } from "./types";
+import { SET_BAR,SET_BUBBLE,SET_DOUGHNUT,SET_LINE,SET_PIE,SET_LOADING } from "./types";
 import { ListNames } from "../../../Enum/IListService";
 
 
@@ -61,7 +61,7 @@ export const loadCharts=(siteurl:string)=>{
         });
         //Bubble Chart
          dispatch({
-            type:SET_BUBLLE,
+            type:SET_BUBBLE,
             payload:{
                 labels:items.map(i=>i.Title),
                 datasets:[{

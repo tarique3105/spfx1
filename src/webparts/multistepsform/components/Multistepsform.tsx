@@ -32,7 +32,7 @@ const {
     Gender: "",
     City: "",
     Skills: [],
-    DOB: ""
+    DOB: null
   });
 
   const [attachments, setAttachments] = React.useState<File[]>([]);
@@ -66,7 +66,7 @@ const {
       Gender: "",
       City: "",
       Skills: [],
-      DOB: ""
+      DOB: null
     });
 
     setAttachments([]);

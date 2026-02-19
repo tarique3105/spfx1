@@ -14,7 +14,7 @@ export interface IFormState{
     Gender:string;
     City:any;
     Skills:any
-    DOB?:any;
+    DOB:Date|null;
     Attachments?:any;
    
 }

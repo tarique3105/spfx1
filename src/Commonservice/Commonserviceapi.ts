@@ -26,7 +26,8 @@ Department:formData.Department,
 Gender:formData.Gender,
 Skills:{results:formData.Skills},
 CityId:formData.City,
-DOB:new Date(formData.DOB)
+DOB: formData.DOB ?? null
+
 });
 return items;
     }

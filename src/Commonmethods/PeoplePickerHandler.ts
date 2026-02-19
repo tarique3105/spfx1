@@ -4,7 +4,7 @@ import { IFormState } from "./IFormState";
 
 export const handleAdminPicker=(items:any[],setFormData:React.Dispatch<React.SetStateAction<IFormState>>)=>{
     if(items.length>0){
-        setFormData(prev=>({...prev,Admin:items[0].text,AdminId:items[0].id}))
+        setFormData(prev=>({...prev,Admin:items[0].secondaryText,AdminId:items[0].id}))
     }
     else{
         setFormData(prev=>({...prev,Admin:"",AdminId:0}))
@@ -13,7 +13,7 @@ export const handleAdminPicker=(items:any[],setFormData:React.Dispatch<React.Set
 };
 
 export const handleManagerPicker=(items:any[],setFormData:React.Dispatch<React.SetStateAction<IFormState>>)=>{
-    setFormData(prev=>({...prev,Manager:items.map(i=>i.text),
+    setFormData(prev=>({...prev,Manager:items.map(i=>i.secondaryText),
         ManagerId:items.map(i=>i.id)
 
 

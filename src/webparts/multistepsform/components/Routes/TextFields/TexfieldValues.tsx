@@ -31,7 +31,12 @@ const Step1_TextFields:React.FC<IStep1Props>=({formdata,handleSubmit})=>{
         <br/>
         <PrimaryButton
         text='Next'
-        onClick={()=>history.push("/step2")}
+        //onClick={()=>history.push("/step2")}
+        onClick={()=>{if (!formdata.Name || formdata.Name.trim() === "") {
+      alert("Name is required");
+      return;
+     }
+      history.push("/step2");}}
         style={{marginTop:20}}
         iconProps={{iconName:"next"}}
         />

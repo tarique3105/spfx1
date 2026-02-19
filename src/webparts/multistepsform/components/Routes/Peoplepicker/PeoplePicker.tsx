@@ -7,38 +7,40 @@ import { useHistory } from 'react-router-dom';
 import { PrimaryButton } from '@fluentui/react';
 interface IStep2Props extends IMultistepsformProps{
     formdata:IFormState;
-    setFormdata:React.Dispatch<React.SetStateAction<IFormState>>
+    setFormData:React.Dispatch<React.SetStateAction<IFormState>>
 }
 
-const Step2_PeoplePicker:React.FC<IStep2Props>=({context,formdata,setFormdata})=>{
+const Step2_PeoplePicker:React.FC<IStep2Props>=({context,formdata,setFormData})=>{
     const history=useHistory();
 
     return(
         <>
         {/* Admin */}
         <PeoplePicker
+    key={`admin-${formdata.Admin}`}       
     context={context as any}
     titleText="Admin"
     personSelectionLimit={1}
     showtooltip={true}
-    onChange={(item)=>handleAdminPicker(item,setFormdata)}
+    onChange={(item)=>handleAdminPicker(item,setFormData)}
     principalTypes={[PrincipalType.User]}
     resolveDelay={1000} 
     ensureUser={true}
-    defaultSelectedUsers={[formdata.Admin?formdata.Admin:'']}
+    defaultSelectedUsers={formdata.Admin ? [formdata.Admin] : []}
     webAbsoluteUrl={context.pageContext.web.absoluteUrl}
     />
     {/* Manager */}
      <PeoplePicker
+     key={`manager-${(formdata.Manager ?? []).join(";")}`}  // ✅ ADD
     context={context as any}
     titleText="Manager"
     personSelectionLimit={3}
     showtooltip={true}
-    onChange={(item)=>handleManagerPicker(item,setFormdata)}
+    onChange={(item)=>handleManagerPicker(item,setFormData)}
     principalTypes={[PrincipalType.User]}
     resolveDelay={1000} 
     ensureUser={true}
-    defaultSelectedUsers={formdata.Manager}
+    defaultSelectedUsers={formdata.Manager??[]}
     webAbsoluteUrl={context.pageContext.web.absoluteUrl}
     />
 

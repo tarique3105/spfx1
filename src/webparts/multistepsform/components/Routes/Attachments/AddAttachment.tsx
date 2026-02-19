@@ -8,7 +8,7 @@ import { PrimaryButton, TextField } from '@fluentui/react';
 
 interface IStep5Props extends IMultistepsformProps{
     formdata:IFormState;
-    setFormdata:React.Dispatch<React.SetStateAction<IFormState>>
+    setFormData:React.Dispatch<React.SetStateAction<IFormState>>
     attachments:File[];
     setAttachments:React.Dispatch<React.SetStateAction<File[]>>;
     createFormData:()=>Promise<void>;
@@ -16,7 +16,7 @@ interface IStep5Props extends IMultistepsformProps{
 
 const Step5_Attachments:React.FC<IStep5Props>=({
     formdata,
-    setFormdata,
+    setFormData,
     attachments,
     setAttachments,
     createFormData
@@ -34,7 +34,7 @@ const Step5_Attachments:React.FC<IStep5Props>=({
         value={formdata.FullAddress}
         multiline
         onChange={(_,e)=>
-            setFormdata(prev=>({...prev,FullAddress:e??""}))
+            setFormData(prev=>({...prev,FullAddress:e??""}))
         }
         />
         <br/>
